@@ -1,0 +1,6 @@
+build/
+io/output.txt
+.vscode/ipch/
+*.o
+*.out
+*.exe

@@ -1,0 +1,54 @@
+{
+  "version": "2.0.0",
+  "inputs": [
+    {
+      "id": "methodName",
+      "type": "promptString",
+      "description": "Method to run (e.g., twoSum, maxDepth, reverseList)"
+    }
+  ],
+  "tasks": [
+    {
+      "label": "Build (g++)",
+      "type": "shell",
+      "command": "g++",
+      "args": [
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "${workspaceFolder}/src/main.cpp",
+        "-o",
+        "${workspaceFolder}/build/app"
+      ],
+      "group": { "kind": "build" },
+      "problemMatcher": ["$gcc"]
+    },
+
+    {
+      "label": "Run (from config)",
+      "type": "shell",
+      "command": "${workspaceFolder}/build/app",
+      "args": [],
+      "problemMatcher": []
+    },
+    {
+      "label": "Run (prompt)",
+      "type": "shell",
+      "command": "${workspaceFolder}/build/app",
+      "args": ["--method=${input:methodName}"],
+      "problemMatcher": []
+    },
+
+    {
+      "label": "Build & Run (from config)",
+      "dependsOn": ["Build (g++)", "Run (from config)"],
+      "dependsOrder": "sequence",
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "Build & Run (prompt)",
+      "dependsOn": ["Build (g++)", "Run (prompt)"],
+      "dependsOrder": "sequence"
+    }
+  ]
+}
